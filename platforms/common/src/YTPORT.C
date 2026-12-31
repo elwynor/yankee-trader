@@ -901,7 +901,7 @@ YTSES *s)
      if (yterr != 0) {
           return yt_trap(s);
      }
-     if (s->tempc > s->secend - s->plrend) {
+     if (s->tempc < 1.0f || s->tempc > s->secend - s->plrend) {
           s->tempc = 0.0f;
      }
      return go(s,S_SPY_WHERE);
