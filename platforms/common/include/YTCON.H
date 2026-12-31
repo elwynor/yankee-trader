@@ -54,6 +54,7 @@ VOID con_ask(const CHAR *prompt,CHAR *dst,USHORT size);    /* one item       */
 FLOAT con_asknum(const CHAR *prompt);
 
 VOID con_caps(CHAR *text);             /* Capitals Like This                 */
+VOID con_alone(VOID);                  /* ends the program if somebody plays */
 GBOOL con_game(VOID);                  /* open the data, FALSE: there is none*/
 
 #endif                                 /* YTCON_H                            */

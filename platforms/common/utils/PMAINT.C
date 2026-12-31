@@ -36,6 +36,7 @@ main(VOID)
           con_line("ERROR! DATA FILES NOT FOUND!");
           con_stop(1);
      }
+     con_alone();
      ytmaint_run(&ses);
      con_stop(0);
      return 0;

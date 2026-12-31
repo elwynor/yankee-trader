@@ -299,6 +299,15 @@ CHAR *text)
      }
 }
 
+VOID
+con_alone(VOID)                        /* nobody may be in the game          */
+{
+     if (!plat_lock("YTDATA.LCK")) {
+          con_line("Yankee Trader is in use. Try again later.");
+          con_stop(1);
+     }
+}
+
 GBOOL
 con_game(VOID)
 {

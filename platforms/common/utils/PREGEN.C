@@ -49,6 +49,7 @@ main(VOID)
           con_line("ERROR! DATA FILES NOT FOUND!");
           con_stop(1);
      }
+     con_alone();
      ytinit_regen(&ses,"The Sysop",TRUE);
      con_stop(0);
      return 0;

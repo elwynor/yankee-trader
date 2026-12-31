@@ -60,6 +60,7 @@ main(VOID)
      if (ytu_len(ans) != 1 || (ans[0] != 'Y' && ans[0] != 'y')) {
           con_stop(0);
      }
+     con_alone();
      ytinit_new(&ses,askname);
      ytmaint_run(&ses);
      con_stop(0);

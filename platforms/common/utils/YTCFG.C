@@ -780,6 +780,7 @@ main(VOID)
           con_line("MAIN DATA FILE NOT FOUND. PLEASE RUN YT-INIT FIRST!");
           con_stop(1);
      }
+     con_alone();
      get_config(&ses);
      ses.year = (LONG)cfg->year;
      ses.plrend = (LONG)cfg->plrend;

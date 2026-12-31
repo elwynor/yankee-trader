@@ -42,6 +42,7 @@ main(VOID)
                "\007");
           con_stop(1);
      }
+     con_alone();
      con_line("");
      con_line("          Yankee Trader Remote Port Rename Program");
      con_line("                     By Alan Davenport");
