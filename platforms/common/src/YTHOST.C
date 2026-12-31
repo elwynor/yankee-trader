@@ -297,6 +297,20 @@ YTSES *s)
 
 /*--- waiting ---------------------------------------------------------------*/
 
+static GBOOL
+past(                                  /* is it later than when?             */
+YTSES *s,
+FLOAT when)
+{
+     FLOAT now;
+
+     now = yt_timer(s);
+     if (ssub(when,now) > 70000.0f) {  /* midnight came in between           */
+          when = ssub(when,86400.0f);
+     }
+     return now > when;
+}
+
 static VOID
 waitkey(                               /* wait, any key ends it              */
 YTSES *s,
@@ -306,7 +320,7 @@ FLOAT secs)
      SHORT src;
 
      until = sadd(yt_timer(s),secs);
-     while (!s->exiting && yt_timer(s) < until) {
+     while (!s->exiting && !past(s,until)) {
           if (getkey(s,0,&src) >= 0) {
                return;
           }
@@ -319,7 +333,7 @@ static VOID
 checks(                                /* asleep, gone, or out of time?      */
 YTSES *s)
 {
-     if (!s->local && yt_timer(s) > idlet) {
+     if (!s->local && past(s,idlet)) {
           yt_para(s,Y0739);
           s->exiting = TRUE;
           return;
