@@ -374,11 +374,9 @@ LONG *useavd)
      SHORT w5;
      SHORT w6;
      LONG ai;
-#ifdef YT_BBS
      LONG loops;
 
      loops = 0;
-#endif
      qh = 1;
      qe = 1;
      memset(s->path,0,sizeof(s->path));
@@ -450,7 +448,6 @@ LONG *useavd)
      }
      qh = (SHORT)to;
      while (s->path[qh][0] != -1) {
-#ifdef YT_BBS
           if (++loops > YT_LOOPS) {
                yt_blank(s);
                yt_warn(s,Y0745);
@@ -458,7 +455,6 @@ LONG *useavd)
                *useavd = 1;
                return;
           }
-#endif
           s->path[s->path[qh][0]][1] = qh;
           qh = s->path[qh][0];
      }

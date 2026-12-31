@@ -72,9 +72,9 @@
 #define YQ_CLOCK    17                 /* time left on the status line       */
 #define YQ_COLUMN   18                 /* local cursor to column num         */
 
-#ifdef YT_BBS
 #define YT_LOOPS    10000              /* a loop that may never end stops    */
-#endif                                 /*     here: it would stop everybody  */
+                                       /*     here: it would hang the door,  */
+                                       /*     or stop everybody on a BBS     */
 
 /* Running the game                                                          */
 

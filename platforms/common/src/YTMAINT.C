@@ -1064,19 +1064,15 @@ MAINT *m)
 {
      YTSEC *p;
      LONG old;
-#ifdef YT_BBS
      LONG loops;
 
      loops = 0;
-#endif
      p = &s->rec.sec;
      old = s->xansec;
      do {
-#ifdef YT_BBS
           if (++loops > YT_LOOPS) {
                return;                 /* no room: the base stays            */
           }
-#endif
           pickn(s,m,(FLOAT)(m->nsec - SAFESEC));
           m->pick = sadd(m->pick,(FLOAT)SAFESEC);
           get_sector(s,m->pick);
@@ -1098,7 +1094,6 @@ MAINT *m)
      yt_utline(s,"");
 }
 
-#ifdef YT_BBS
 static VOID
 lostway(                               /* the group would go on for ever     */
 YTSES *s,
@@ -1106,7 +1101,6 @@ SHORT g)
 {
      report(s,yt_text(s,Y0746,strs((FLOAT)g)));
 }
-#endif
 
 static VOID
 march(                                 /* group g goes to a sector, attacks  */
@@ -1120,18 +1114,14 @@ LONG hunted)
      LONG i,from;
      FLOAT r;
      GBOOL seen;
-#ifdef YT_BBS
      LONG loops;
 
      loops = 0;
-#endif
      do {
-#ifdef YT_BBS
           if (++loops > YT_LOOPS) {
                lostway(s,g);
                return;
           }
-#endif
           if (m->gfig[g] < 1.0f || m->gsec[g] < 1.0f) {
                m->gsec[g] = 0.0f;
                m->gfig[g] = 0.0f;
@@ -1228,9 +1218,7 @@ MAINT *m)
      DOUBLE grow;
      FLOAT worth,total,r;
      GBOOL fought,revenge;
-#ifdef YT_BBS
      LONG loops;
-#endif
 
      yt_utline(s,"Locating Top Player... (For Groups 16 - 20 to Pick on!)");
      top = 0;
@@ -1310,16 +1298,12 @@ MAINT *m)
                m->gfig[1] = ssub(m->gfig[1],m->pick);
                m->gsec[g] = (FLOAT)s->xansec;
           }
-#ifdef YT_BBS
           loops = 0;
-#endif
           do {
-#ifdef YT_BBS
                if (++loops > YT_LOOPS) {
                     lostway(s,g);
                     break;
                }
-#endif
                prowl(s,m,g,revenge,worth,huntsec,hunted);
           } while (m->gsec[g] > 0.0f && m->gsec[g] <= (FLOAT)SAFESEC
             && m->gfig[g] > 0.0f);
@@ -1413,9 +1397,7 @@ FLOAT count)
 {
      FLOAT each,sum;
      SHORT i;
-#ifdef YT_BBS
      LONG loops;
-#endif
 
      if (count < 1.0f) {
           return;
@@ -1428,15 +1410,11 @@ FLOAT count)
      }
      sum = 0.0f;
      for ( ; i <= 10 ; i++) {
-#ifdef YT_BBS
           loops = 0;
-#endif
           do {
-#ifdef YT_BBS
                if (++loops > YT_LOOPS) {
                     return;            /* fighters in every sector           */
                }
-#endif
                pickn(s,m,(FLOAT)(m->nsec - 1));
                get_sector(s,m->pick + 1.0f);
           } while (s->rec.sec.figs > 0.0f);

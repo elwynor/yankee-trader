@@ -799,9 +799,7 @@ LONG nspies)
      DOUBLE nfgt;
      CHAR onam[LINSIZ];
      CHAR stxt[LINSIZ];
-#ifdef YT_BBS
      LONG loops;
-#endif
 
      if (nspies == 0) {
           return;
@@ -920,16 +918,12 @@ nxt:
           adjw[3] = scint(s->rec.sec.warp[3]);
           adjw[4] = scint(s->rec.sec.warp[4]);
           adjw[5] = scint(s->rec.sec.warp[5]);
-#ifdef YT_BBS
           loops = 0;
-#endif
           while (s->spies_spys == 0) {
-#ifdef YT_BBS
                if (++loops > YT_LOOPS) {
                     s->spies_spys = s->spy[IDX(s->spies_i)][0];
                     break;             /* no way out: stays where it is      */
                }
-#endif
                s->spies_spys = adjw[sidx(sint(smul(rnd(s),6.0f)))];
           }
           s->spy[IDX(s->spies_i)][0] = (SHORT)s->spies_spys;
