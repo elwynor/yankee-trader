@@ -398,6 +398,8 @@ LONG *useavd)
                }
           }
      }
+     s->path[0][0] = -1;               /* warp 0 is no warp: not to be       */
+                                       /*     searched as a sector           */
      while (s->path[IDX(to)][0] == 0 && qh <= qe) {
           cx = s->path[qh][1];
           get_sector(s,cx);
@@ -1294,7 +1296,7 @@ SHORT
 st_avo_sect(                           /* number typed: YT.BAS 2592          */
 YTSES *s)
 {
-     s->tempb = dtos(ytu_val(s->io));
+     s->tempb = dtos(dint(ytu_val(s->io)));
      if (yterr != 0) {
           return yt_trap(s);
      }
