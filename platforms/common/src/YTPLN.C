@@ -993,6 +993,7 @@ YTSES *s)
           yt_shoplanet(s);
           return go(s,S_PLN_ASK);
      }
+     ytu_copy(s->io,sizeof(s->io),lefts(s->io,1));
      switch ((SHORT)ytu_instr(1,"F!MPC1234569LTAB$",s->io)) {
      case 1:
           return go(s,S_GRN_ASK);
