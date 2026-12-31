@@ -478,6 +478,17 @@ const CHAR *text)
 /*--- the session -----------------------------------------------------------*/
 
 static VOID
+nocomma(                               /* YTNAME.DAT has commas between its  */
+CHAR *name)                            /*     fields                         */
+{
+     for ( ; *name != '\0' ; name++) {
+          if (*name == ',') {
+               *name = ' ';
+          }
+     }
+}
+
+static VOID
 setup(                                 /* caller's data into the session     */
 YTSES *s,
 const YTDROP *d)
@@ -490,6 +501,8 @@ const YTDROP *d)
      ytu_copy(s->first,sizeof(s->first),d->first);
      ytu_copy(s->last,sizeof(s->last),d->last);
      ytu_copy(s->realnm,sizeof(s->realnm),yt_join("%s %s",d->first,d->last));
+     nocomma(s->first);
+     nocomma(s->last);
      ytu_trims(s->realnm);
      ytu_trims(s->first);
      ytu_trims(s->last);
