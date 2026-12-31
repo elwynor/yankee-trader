@@ -535,6 +535,21 @@ YTSES *s)
      }
 }
 
+static GBOOL
+gamehere(VOID)                         /* is there a game in this folder?    */
+{                                      /*     looks only, creates nothing    */
+     FILE *fp;
+     GBOOL ok;
+
+     fp = plat_open("YTDATA.DAT",PLAT_READ);
+     if (fp == NULL) {
+          return FALSE;
+     }
+     ok = fseek(fp,0L,SEEK_END) == 0 && ftell(fp) >= 2L * YTRECLEN;
+     fclose(fp);
+     return ok;
+}
+
 INT
 main(
 INT argc,
@@ -543,8 +558,9 @@ CHAR **argv)
      static YTDROP drop;
      YTSES *s;
      GBOOL nolock;
-     INT i;
+     INT i,rc;
 
+     rc = 0;
      nolock = FALSE;
      for (i = 2 ; i < argc ; i++) {
           if (strcmp(argv[i],"-nolock") == 0) {
@@ -584,7 +600,12 @@ CHAR **argv)
           waitkey(s,1.0f);
           carrier(s);
      }
-     if (!nolock && !plat_lock("YTDATA.LCK")) {
+     if (!gamehere()) {
+          yt_lines(s,"No Yankee Trader game here. Start the door in the game's "
+               "folder, after YT-INIT.");
+          rc = 1;
+     }
+     else if (!nolock && !plat_lock("YTDATA.LCK")) {
           yt_line(s,Y0741);
      }
      else {
@@ -592,5 +613,5 @@ CHAR **argv)
      }
      plat_stop();
      free(s);
-     return 0;
+     return rc;
 }
