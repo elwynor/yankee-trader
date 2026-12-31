@@ -1114,8 +1114,7 @@ YTSES *s,                              /*     what it finds on the way       */
 MAINT *m,
 SHORT g,
 LONG goal,
-LONG huntsec,                          /* where the top player is            */
-LONG hunted)
+LONG hunted)                           /* the top player, or 0               */
 {
      LONG i,from;
      FLOAT r;
@@ -1137,22 +1136,20 @@ LONG hunted)
                m->gfig[g] = 0.0f;
                return;
           }
-          if (g != HUNTER || m->gsec[g] != (FLOAT)huntsec) {
-               from = (LONG)m->gsec[g];
-               xanmove(s,m,g,from,(LONG)s->path[IDX(from)][1]);
-               hitplanet(s,m,g);
-               if (m->gfig[g] < 1.0f || m->gsec[g] == 0.0f) {
-                    m->gsec[g] = 0.0f;
-                    m->gfig[g] = 0.0f;
-                    return;
-               }
-               for (i = 2 ; i <= s->plrend ; i++) {
-                    r = rnd(s);
-                    seen = ssub(s->shpclk[IDX(i)],0.33f) <= r;
-                    if ((FLOAT)s->shpsec[IDX(i)] == m->gsec[g] && g != HUNTER
-                      && seen) {
-                         hitship(s,m,i,g);
-                    }
+          from = (LONG)m->gsec[g];
+          xanmove(s,m,g,from,(LONG)s->path[IDX(from)][1]);
+          hitplanet(s,m,g);
+          if (m->gfig[g] < 1.0f || m->gsec[g] == 0.0f) {
+               m->gsec[g] = 0.0f;
+               m->gfig[g] = 0.0f;
+               return;
+          }
+          for (i = 2 ; i <= s->plrend ; i++) {
+               r = rnd(s);
+               seen = ssub(s->shpclk[IDX(i)],0.33f) <= r;
+               if ((FLOAT)s->shpsec[IDX(i)] == m->gsec[g] && g != HUNTER
+                 && seen) {
+                    hitship(s,m,i,g);
                }
           }
      } while (m->gsec[g] != (FLOAT)goal);
@@ -1214,7 +1211,7 @@ LONG hunted)
           strs(m->gfig[g])));
      findway(s,m,(LONG)m->gsec[g],goal);
      if (s->path[IDX((LONG)m->gsec[g])][1] != 0) {
-          march(s,m,g,goal,huntsec,hunted);
+          march(s,m,g,goal,hunted);
      }
 }
 
